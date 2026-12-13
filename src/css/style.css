@@ -1,0 +1,8 @@
+body { margin: 0; font-family: Arial, sans-serif; background: #f6f4ec; color: #2b2b2b; }
+header, footer { background: #3f6b35; color: #fff; padding: 1rem 2rem; }
+header h1 { margin: 0; }
+nav a, nav span { color: #fff; margin-right: 1rem; }
+main { padding: 1rem 2rem; }
+form { display: flex; flex-direction: column; max-width: 320px; gap: .4rem; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #ccc; padding: .4rem .8rem; text-align: left; }
