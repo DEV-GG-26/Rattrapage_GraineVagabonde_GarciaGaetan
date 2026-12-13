@@ -11,9 +11,15 @@
         <h1>La Graine Vagabonde</h1>
         <p>Grainothèque de la médiathèque des Izards</p>
         <nav>
-            <a href="index.php">Accueil</a>
-            <a href="inscription.php">Inscription</a>
-            <a href="connexion.php">Connexion</a>
+            <?php if (isset($_SESSION['pseudo'])) { ?>
+                <h2>Bonjour <?php echo htmlspecialchars($_SESSION['pseudo']) ?></h2>
+                <a href="index.php">Accueil</a>
+                <a href="deconnexion.php">Se déconnecter</a>
+            <?php } else { ?>
+                <a href="index.php">Accueil</a>
+                <a href="inscription.php">Inscription</a>
+                <a href="connexion.php">Connexion</a>
+            <?php } ?>
         </nav>
     </header>
     <main>
