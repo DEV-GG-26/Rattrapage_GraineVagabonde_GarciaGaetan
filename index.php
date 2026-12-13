@@ -43,6 +43,20 @@ if(isset($_POST["reserver"])){
     }
 }
 
+//Liste déroulante des familles
+
+$idFamille = filter_var($_GET["famille"] ?? "", FILTER_VALIDATE_INT) ?: 0;
+
+try{
+    $pdo = connectBdd();
+    $request = $pdo->prepare("SELECT f.id_famille, f.nom_famille FROM famille f ORDER BY f.nom_famille");
+    $request->execute();
+    $familles = $request->fetchAll(PDO::FETCH_ASSOC);
+
+}catch(Exception $error){
+    die($error->getMessage());
+}
+
 // Liste des semences
 try{
     $pdo = connectBdd();
@@ -50,8 +64,11 @@ try{
         "SELECT s.id_semence, s.variete, s.quantite, f.nom_famille, m.pseudo FROM semence s
             INNER JOIN famille f ON s.id_famille = f.id_famille
             INNER JOIN membre m ON s.id_membre = m.id_membre
-                ORDER BY s.variete"
+                WHERE ? = 0 OR s.id_famille = ?
+                    ORDER BY s.variete"
     );
+    $request->bindParam(1,$idFamille,PDO::PARAM_INT);
+    $request->bindParam(2,$idFamille,PDO::PARAM_INT);
     $request->execute();
     $semences = $request->fetchAll(PDO::FETCH_ASSOC);
 
@@ -61,9 +78,25 @@ try{
 ?>
 
     <?php include "includes/header.php"; ?>
+
         <section>
-            <h2>Liste des semences</h2>
             <p><?= $message ?></p>
+
+            <h2>Liste déroulante des familles</h2>
+            <form action="" method="get">
+                <label for="famille">Famille</label>
+                <select name="famille" id="famille">
+                    <option value="0">Toutes les familles</option>
+                    <?php foreach ($familles as $famille) { ?>
+                        <option value="<?= $famille["id_famille"] ?>" <?= $famille["id_famille"] == $idFamille ? "selected" : "" ?>>
+                            <?= htmlspecialchars($famille["nom_famille"]) ?>
+                        </option>
+                    <?php } ?>
+                </select>
+                <input type="submit" value="Filtrer">
+            </form>
+
+            <h2>Liste des semences</h2>
             <ul>
                 <?php foreach ($semences as $semence) { ?>
                     <li>
@@ -82,4 +115,5 @@ try{
                 <?php } ?>
             </ul>
         </section>
+
     <?php include "includes/footer.php"; ?>

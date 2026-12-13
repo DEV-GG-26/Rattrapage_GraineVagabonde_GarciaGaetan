@@ -3,6 +3,8 @@ session_start();
 require_once "utils/utils.php";
 
 $message = "";
+$pseudo = "";
+$email = "";
 
 if(isset($_POST["submit"])){
     $pseudo = trim($_POST["pseudo"] ?? "");
@@ -37,6 +39,8 @@ if(isset($_POST["submit"])){
                         $request->execute();
 
                         $message = "L'utilisateur est enregistré : ".htmlspecialchars("{$pseudo} - {$email}");
+                        $pseudo = "";
+                        $email = "";
 
                     }else{
                         $message = "L'email est déjà utilisé";
@@ -68,8 +72,8 @@ if(isset($_POST["submit"])){
         <section>
             <h2>Inscription</h2>
             <form action="" method="post">
-                <label for="pseudo">Pseudo <input type="text" name="pseudo" id="pseudo"></label>
-                <label for="email">Email <input type="text" name="email" id="email"></label>
+                <label for="pseudo">Pseudo <input type="text" name="pseudo" id="pseudo" value="<?= htmlspecialchars($pseudo)?>"></label>
+                <label for="email">Email <input type="text" name="email" id="email" value="<?= htmlspecialchars($email)?>"></label>
                 <label for="password">Mot de Passe <input type="password" name="password" id="password"></label>
                 <input type="submit" name="submit">
             </form>
