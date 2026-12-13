@@ -9,3 +9,17 @@ function sanitize(string $data): string
 {
     return htmlspecialchars(trim($data));
 }
+
+
+function formatDisponibilite(int $sachets): string
+{
+    if ($sachets === 0) {
+        return "Épuisé";
+    }
+
+    if ($sachets === 1) {
+        return "Dernier sachet !";
+    }
+
+    return "$sachets sachets disponibles";
+}
